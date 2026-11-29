@@ -148,7 +148,7 @@
       <details class="no-print">
         <summary>計算公式與尾數處理</summary>
         <p>
-          ① 球費＝用球數 × 50 元（固定），由<strong>所有出席者</strong>平分。<br>
+          ① 球費＝用球數 × 55 元（固定），由<strong>所有出席者</strong>平分。<br>
           ② 場地費由<strong>老社員</strong>平分：老社員人數＝出席人數－新人數；新人完全不分攤場地費。<br>
           ③ 老社員應付＝場地分攤＋球費分攤；新人應付＝只有球費分攤。<br>
           ④ 除不盡時，場地費與球費各自補到整元，讓合計剛好等於總費用；尾數按順序優先給老社員，所以同一身分可能相差 1 元。<br>
@@ -177,7 +177,7 @@
 (function(){
   'use strict';
   const KEY = 'badminton_split_simple_v1';
-  const BALL_PRICE = 50;
+  const BALL_PRICE = 55;
   const $ = id => document.getElementById(id);
   const todayStr = () => {
     const d = new Date();
@@ -301,7 +301,7 @@
     renderNote();
   }
   function renderNote(){
-    $('ballNote').textContent = `球費固定：每顆 50 元 → ${money(num(state.settings.balls))} 顆共 ${money(num(state.settings.balls)*BALL_PRICE)} 元，由全體出席者平分。`;
+    $('ballNote').textContent = `球費固定：每顆 ${BALL_PRICE} 元 → ${money(num(state.settings.balls))} 顆共 ${money(num(state.settings.balls)*BALL_PRICE)} 元，由全體出席者平分。`;
   }
 
   function renderResult(){
@@ -326,7 +326,7 @@
     const stats = `
       <div class="summary">
         <div class="stat"><span>場地費</span><strong>${money(r.court)}</strong></div>
-        <div class="stat"><span>球費（${money(r.balls)} 顆 × 50）</span><strong>${money(r.ballTotal)}</strong></div>
+        <div class="stat"><span>球費（${money(r.balls)} 顆 × ${BALL_PRICE}）</span><strong>${money(r.ballTotal)}</strong></div>
         <div class="stat"><span>老社員 / 新人</span><strong>${r.oldCount} / ${r.newbies}</strong></div>
         <div class="stat hot"><span>合計實收</span><strong>${money(r.collected)}</strong></div>
       </div>`;
@@ -379,7 +379,7 @@
   function resultText(r){
     const lines = [
       `羽球社分帳（${todayStr()}）`,
-      `場地費 ${money(r.court)} 元 ÷ ${r.oldCount} 位老社員；球費 ${money(r.ballTotal)} 元（${money(r.balls)} 顆 × 50 元）÷ ${r.attendees} 位出席`,
+      `場地費 ${money(r.court)} 元 ÷ ${r.oldCount} 位老社員；球費 ${money(r.ballTotal)} 元（${money(r.balls)} 顆 × ${BALL_PRICE} 元）÷ ${r.attendees} 位出席`,
       `出席 ${r.attendees} 人（老社員 ${r.oldCount}、新人 ${r.newbies}）`,
       '----------------',
       ...(r.oldGroups.length ? ['老社員：' + groupLine(r.oldGroups)] : []),
@@ -399,7 +399,7 @@
 
   $('demoBtn').addEventListener('click', ()=>{
     state.settings = { courtFee:1600, balls:6, attendees:10, newbies:2 };
-    renderSettings(); refresh(); toast('已填入範例：老社員 230、新人 30');
+    renderSettings(); refresh(); toast('已填入範例：老社員 233、新人 33');
   });
   $('clearBtn').addEventListener('click', ()=>{
     state.settings = initial().settings;
